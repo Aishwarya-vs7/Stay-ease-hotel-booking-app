@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>StayEase - Hotel Details &amp; Room Selection</title>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&amp;family=Inter:wght@400;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-container": "#eceef1",
+            "secondary-fixed-dim": "#ffb4a3",
+            "error": "#ba1a1a",
+            "secondary": "#b52603",
+            "primary-fixed": "#d5e3ff",
+            "primary": "#005cab",
+            "primary-container": "#0075d7",
+            "surface-bright": "#f7f9fc",
+            "surface-tint": "#005fb0",
+            "surface-container-high": "#e6e8eb",
+            "surface-container-lowest": "#ffffff",
+            "on-secondary": "#ffffff",
+            "surface-dim": "#d8dadd",
+            "on-secondary-fixed": "#3d0600",
+            "surface-variant": "#e0e3e6",
+            "inverse-primary": "#a6c8ff",
+            "outline": "#707785",
+            "on-primary": "#ffffff",
+            "on-surface-variant": "#404754",
+            "on-tertiary-container": "#fefcff",
+            "on-tertiary-fixed-variant": "#3f465c",
+            "outline-variant": "#c0c7d6",
+            "on-primary-container": "#fefcff",
+            "surface-container-highest": "#e0e3e6",
+            "primary-fixed-dim": "#a6c8ff",
+            "on-secondary-container": "#570c00",
+            "secondary-fixed": "#ffdad2",
+            "on-surface": "#191c1e",
+            "on-secondary-fixed-variant": "#8c1900",
+            "secondary-container": "#fd5835",
+            "on-background": "#191c1e",
+            "on-primary-fixed": "#001c3b",
+            "error-container": "#ffdad6",
+            "tertiary": "#545c72",
+            "inverse-surface": "#2d3133",
+            "inverse-on-surface": "#eff1f4",
+            "on-tertiary": "#ffffff",
+            "tertiary-container": "#6c748b",
+            "tertiary-fixed-dim": "#bec6e0",
+            "surface-container-low": "#f2f4f7",
+            "on-error": "#ffffff",
+            "on-primary-fixed-variant": "#004786",
+            "surface": "#f7f9fc",
+            "on-error-container": "#93000a",
+            "background": "#f7f9fc",
+            "on-tertiary-fixed": "#131b2e",
+            "tertiary-fixed": "#dae2fd"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "margin": "1rem",
+            "space-md": "1rem",
+            "gutter": "1rem",
+            "space-sm": "0.5rem",
+            "space-xs": "0.25rem",
+            "space-lg": "1.5rem",
+            "space-xl": "2rem"
+          },
+          "fontFamily": {
+            "tabular-nums": ["Inter"],
+            "body-sm": ["Inter"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "label-lg": ["Inter"],
+            "label-md": ["Inter"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "display-lg": ["Plus Jakarta Sans"],
+            "body-md": ["Inter"],
+            "body-lg": ["Inter"]
+          },
+          "fontSize": {
+            "tabular-nums": ["14px", { "lineHeight": "20px", "fontWeight": "600" }],
+            "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+            "headline-sm": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "600" }],
+            "label-md": ["12px", { "lineHeight": "16px", "fontWeight": "600" }],
+            "headline-lg": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+            "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+            "display-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body-md antialiased min-h-screen pb-24">
+<!-- Hero Photo Carousel -->
+<div class="relative w-full h-80 bg-surface-container overflow-hidden">
+<div class="absolute inset-0 bg-cover bg-center" data-alt="A luxurious modern hotel exterior with warm ambient lighting, glass facades, and manicured tropical landscaping under a clear twilight sky. Crisp high contrast details, professional architecture photography style with deep navy and vibrant blue tones." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuC7EkzFhVicLnJ24HNE6K0I2oPykO4nNXAHDkDYK79e4nJJbCI6cwtWQc1IPcxsB-t6PmWc0LEWkXyiJueXO4MGCHCNQ5DutuPruvJ79GpyWsxeBWeZ8db4CRObTcTaq6prugKxuPn_4Qsy7JUUvuW9eckSqDYRiYkk9wO9UikpSqyV5rHscZinOZJ_PZmDwXiKmmjLBsbkX_3mB2mYhYFAhYKY1HEKEms-kY2PbTM')"></div>
+<!-- Floating Header Actions -->
+<div class="absolute top-4 left-4 right-4 flex justify-between items-center z-10">
+<button class="w-10 h-10 rounded-full bg-surface/80 backdrop-blur-md flex items-center justify-center text-on-surface shadow-sm hover:bg-surface transition-all">
+<span class="material-symbols-outlined text-[20px]">arrow_back</span>
+</button>
+<div class="flex gap-2">
+<button class="w-10 h-10 rounded-full bg-surface/80 backdrop-blur-md flex items-center justify-center text-on-surface shadow-sm hover:bg-surface transition-all">
+<span class="material-symbols-outlined text-[20px]">share</span>
+</button>
+<button class="w-10 h-10 rounded-full bg-surface/80 backdrop-blur-md flex items-center justify-center text-secondary shadow-sm hover:bg-surface transition-all">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">favorite</span>
+</button>
+</div>
+</div>
+<!-- Page Indicator Badge -->
+<div class="absolute bottom-4 right-4 bg-inverse-surface/80 backdrop-blur-md text-inverse-on-surface px-3 py-1 rounded-full text-body-sm font-semibold tracking-wide">
+      1/24 Photos
+    </div>
+</div>
+<!-- Hotel Header Card -->
+<div class="bg-surface rounded-b-xl px-4 py-5 shadow-sm mb-4">
+<div class="flex items-center gap-1.5 mb-1 text-secondary">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="text-on-surface-variant font-label-md ml-1">5.0 Luxury Hotel</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface mb-1">Grand Azure Resort &amp; Spa</h1>
+<p class="text-on-surface-variant text-body-md flex items-center gap-1 mb-3">
+<span class="material-symbols-outlined text-[16px] text-primary">location_on</span>
+      742 Coastal Highway, Santa Monica, CA
+    </p>
+<!-- Review Score Summary -->
+<div class="flex items-center justify-between bg-surface-container-low p-3 rounded-lg">
+<div class="flex items-center gap-2">
+<div class="bg-primary text-on-primary font-headline-sm px-2 py-1 rounded text-center">4.9</div>
+<div>
+<div class="font-headline-sm text-on-surface">Exceptional</div>
+<div class="text-body-sm text-on-surface-variant">Based on 1,428 verified reviews</div>
+</div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant">chevron_right</span>
+</div>
+</div>
+<!-- Horizontal Scrollable Quick-Jump Tabs -->
+<div class="sticky top-0 bg-surface z-20 shadow-xs px-4 py-2.5 flex gap-2 overflow-x-auto no-scrollbar">
+<button class="bg-primary text-on-primary px-4 py-1.5 rounded-full font-label-lg whitespace-nowrap shadow-xs">Overview</button>
+<button class="bg-surface-container-low text-on-surface-variant hover:bg-surface-container px-4 py-1.5 rounded-full font-label-lg whitespace-nowrap transition-colors">Rooms</button>
+<button class="bg-surface-container-low text-on-surface-variant hover:bg-surface-container px-4 py-1.5 rounded-full font-label-lg whitespace-nowrap transition-colors">Amenities</button>
+<button class="bg-surface-container-low text-on-surface-variant hover:bg-surface-container px-4 py-1.5 rounded-full font-label-lg whitespace-nowrap transition-colors">Location</button>
+<button class="bg-surface-container-low text-on-surface-variant hover:bg-surface-container px-4 py-1.5 rounded-full font-label-lg whitespace-nowrap transition-colors">Reviews</button>
+</div>
+<!-- Stacked Room Selection Cards -->
+<div class="px-4 py-4 space-y-4">
+<div class="text-headline-md font-headline-md text-on-surface px-1">Available Rooms</div>
+<!-- Room Card 1: Deluxe King Room -->
+<div class="bg-surface rounded-xl p-4 shadow-sm border border-outline-variant/30">
+<div class="flex gap-3 mb-3">
+<div class="w-28 h-28 rounded-lg bg-cover bg-center shrink-0" data-alt="A modern deluxe king hotel room with crisp white luxury linens, warm accent lighting, large floor-to-ceiling windows, and minimalist contemporary furniture. High-end hospitality aesthetic with cool gray and deep navy tones." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDZC1__aFdBtkjvePsAiyE3Z_5HMoQyIQiOOPlO85DkGRHc1C8BvZOLc4gRc1EnDiHEAdmSU_bOCSHUG5gHETybAaITA81hkL04VfuirK4wdWk6NXMM8dBwQ-O5BISn2I7jPT5zXbsiJnXBn3u2NR3gFhDDlQ1hFoeab_bwI4blzlNtPKtIXGHcfLObNz0N2Z_q5ywWyobJjab4QoJlysEK-NWFaI-j2hpRdT0yRxQ')"></div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-start">
+<h3 class="font-headline-sm text-headline-sm text-on-surface truncate">Deluxe King Room</h3>
+<span class="bg-secondary-container text-on-secondary-container text-body-sm font-semibold px-2 py-0.5 rounded-full">Breakfast Included</span>
+</div>
+<p class="text-on-surface-variant text-body-sm mt-1 flex items-center gap-2">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">bed</span> 1 King Bed</span>
+<span>•</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">square_foot</span> 38 m²</span>
+</p>
+<div class="mt-2 text-primary font-body-sm flex items-center gap-1 font-semibold">
+<span class="material-symbols-outlined text-[14px]">check_circle</span> Free cancellation before check-in
+          </div>
+</div>
+</div>
+<div class="flex items-center justify-between pt-3 border-t border-surface-variant">
+<div>
+<span class="font-tabular-nums text-headline-lg text-on-surface">$289</span>
+<span class="text-body-sm text-on-surface-variant"> / night</span>
+</div>
+<button class="bg-primary text-on-primary font-label-lg px-5 py-2.5 rounded-lg hover:bg-primary-container transition-all active:scale-98 shadow-sm">
+          Select Room
+        </button>
+</div>
+</div>
+<!-- Room Card 2: Ocean View Suite -->
+<div class="bg-surface rounded-xl p-4 shadow-sm border border-outline-variant/30">
+<div class="flex gap-3 mb-3">
+<div class="w-28 h-28 rounded-lg bg-cover bg-center shrink-0" data-alt="An expansive luxury ocean view suite featuring a plush king-size bed facing panoramic floor-to-ceiling glass windows overlooking a serene blue ocean at sunset. Bright, sophisticated lighting and high-end coastal decor." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDoGIbb7adki3U_GeDQ1BXiB9ihdiNgbwLUCPMElB4zWCzJNU0FKDnNYJV87h4uYDxBob_EQRXmcoRg9ll0uu3khao9Cr7BSNPk-76uG-s5jSOEvEkn1MxebIZdVl95iwXydLhsBiaRnPw6PtiJ6kdAteSyx4_ENEuwc-Aq346XtuYnvcopFHw-VRjYNIMbi7KV2QpJHcS0rHz99Z2-FqVGsUABOx3bar3YfnIGXFc')"></div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-start">
+<h3 class="font-headline-sm text-headline-sm text-on-surface truncate">Ocean View Suite</h3>
+<span class="bg-secondary-container text-on-secondary-container text-body-sm font-semibold px-2 py-0.5 rounded-full">Breakfast Included</span>
+</div>
+<p class="text-on-surface-variant text-body-sm mt-1 flex items-center gap-2">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">bed</span> 1 King &amp; Sofa</span>
+<span>•</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">square_foot</span> 55 m²</span>
+</p>
+<div class="mt-2 text-primary font-body-sm flex items-center gap-1 font-semibold">
+<span class="material-symbols-outlined text-[14px]">check_circle</span> Free cancellation before check-in
+          </div>
+</div>
+</div>
+<div class="flex items-center justify-between pt-3 border-t border-surface-variant">
+<div>
+<span class="font-tabular-nums text-headline-lg text-on-surface">$450</span>
+<span class="text-body-sm text-on-surface-variant"> / night</span>
+</div>
+<button class="bg-primary text-on-primary font-label-lg px-5 py-2.5 rounded-lg hover:bg-primary-container transition-all active:scale-98 shadow-sm">
+          Select Room
+        </button>
+</div>
+</div>
+<!-- Room Card 3: Club Room -->
+<div class="bg-surface rounded-xl p-4 shadow-sm border border-outline-variant/30">
+<div class="flex gap-3 mb-3">
+<div class="w-28 h-28 rounded-lg bg-cover bg-center shrink-0" data-alt="A refined executive club room with two comfortable queen beds, premium ergonomic work desk, warm ambient lighting, and rich wood accents. Modern minimalist hotel interior design." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAkFZJolqGoc9Jjd8fV0L5gIitnLmvr1u6NfLHMfQ3O8gYhJJbRREOdzmIjxDeL5chvl4injzKN2oZigy2UpHb-LpbjuHNPUkqh9XQFrzO7oAzovDQJ34dSvY9iEzKEXCRbyzUg8zuFjqpqlVjq3QkWid01XOBRxU9cpOwJ1j6PMmJShXuIcYyZ3gd2GhH1ZRp0KPjCTNyp-EaIbcyqiUbsHDUfj_ywlGIQChqRAvA')"></div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-start">
+<h3 class="font-headline-sm text-headline-sm text-on-surface truncate">Club Room</h3>
+<span class="bg-surface-container-high text-on-surface-variant text-body-sm font-semibold px-2 py-0.5 rounded-full">Room Only</span>
+</div>
+<p class="text-on-surface-variant text-body-sm mt-1 flex items-center gap-2">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">bed</span> 2 Queen Beds</span>
+<span>•</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">square_foot</span> 42 m²</span>
+</p>
+<div class="mt-2 text-primary font-body-sm flex items-center gap-1 font-semibold">
+<span class="material-symbols-outlined text-[14px]">check_circle</span> Free cancellation before check-in
+          </div>
+</div>
+</div>
+<div class="flex items-center justify-between pt-3 border-t border-surface-variant">
+<div>
+<span class="font-tabular-nums text-headline-lg text-on-surface">$320</span>
+<span class="text-body-sm text-on-surface-variant"> / night</span>
+</div>
+<button class="bg-primary text-on-primary font-label-lg px-5 py-2.5 rounded-lg hover:bg-primary-container transition-all active:scale-98 shadow-sm">
+          Select Room
+        </button>
+</div>
+</div>
+</div>
+<!-- Sticky Bottom Bar -->
+<div class="fixed bottom-0 left-0 right-0 bg-surface/95 backdrop-blur-md px-4 py-3 shadow-lg flex items-center justify-between z-50">
+<div>
+<div class="text-body-sm text-on-surface-variant">1 Room • 2 Nights</div>
+<div class="flex items-baseline gap-1">
+<span class="font-tabular-nums text-headline-lg text-on-surface">$578</span>
+<span class="text-body-sm text-on-surface-variant">total</span>
+</div>
+</div>
+<button class="bg-primary text-on-primary font-label-lg px-8 py-3 rounded-lg hover:bg-primary-container transition-all active:scale-98 shadow-md">
+      Continue
+    </button>
+</div>
+</body></html>

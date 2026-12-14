@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>StayEase - My Trips &amp; Booking Confirmation</title>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-container": "#eceef1",
+            "secondary-fixed-dim": "#ffb4a3",
+            "error": "#ba1a1a",
+            "secondary": "#b52603",
+            "primary-fixed": "#d5e3ff",
+            "primary": "#005cab",
+            "primary-container": "#0075d7",
+            "surface-bright": "#f7f9fc",
+            "surface-tint": "#005fb0",
+            "surface-container-high": "#e6e8eb",
+            "surface-container-lowest": "#ffffff",
+            "on-secondary": "#ffffff",
+            "surface-dim": "#d8dadd",
+            "on-secondary-fixed": "#3d0600",
+            "surface-variant": "#e0e3e6",
+            "inverse-primary": "#a6c8ff",
+            "outline": "#707785",
+            "on-primary": "#ffffff",
+            "on-surface-variant": "#404754",
+            "on-tertiary-container": "#fefcff",
+            "on-tertiary-fixed-variant": "#3f465c",
+            "outline-variant": "#c0c7d6",
+            "on-primary-container": "#fefcff",
+            "surface-container-highest": "#e0e3e6",
+            "primary-fixed-dim": "#a6c8ff",
+            "on-secondary-container": "#570c00",
+            "secondary-fixed": "#ffdad2",
+            "on-surface": "#191c1e",
+            "on-secondary-fixed-variant": "#8c1900",
+            "secondary-container": "#fd5835",
+            "on-background": "#191c1e",
+            "on-primary-fixed": "#001c3b",
+            "error-container": "#ffdad6",
+            "tertiary": "#545c72",
+            "inverse-surface": "#2d3133",
+            "inverse-on-surface": "#eff1f4",
+            "on-tertiary": "#ffffff",
+            "tertiary-container": "#6c748b",
+            "tertiary-fixed-dim": "#bec6e0",
+            "surface-container-low": "#f2f4f7",
+            "on-error": "#ffffff",
+            "on-primary-fixed-variant": "#004786",
+            "surface": "#f7f9fc",
+            "on-error-container": "#93000a",
+            "background": "#f7f9fc",
+            "on-tertiary-fixed": "#131b2e",
+            "tertiary-fixed": "#dae2fd",
+            "success": "#1b873f",
+            "success-container": "#d4f8e8",
+            "on-success": "#ffffff",
+            "on-success-container": "#00210b"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "margin": "1rem",
+            "space-md": "1rem",
+            "gutter": "1rem",
+            "space-sm": "0.5rem",
+            "space-xs": "0.25rem",
+            "space-lg": "1.5rem",
+            "space-xl": "2rem"
+          },
+          "fontFamily": {
+            "tabular-nums": ["Inter"],
+            "body-sm": ["Inter"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "label-lg": ["Inter"],
+            "label-md": ["Inter"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "display-lg": ["Plus Jakarta Sans"],
+            "body-md": ["Inter"],
+            "body-lg": ["Inter"]
+          },
+          "fontSize": {
+            "tabular-nums": ["14px", { "lineHeight": "20px", "fontWeight": "600" }],
+            "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+            "headline-sm": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "600" }],
+            "label-md": ["12px", { "lineHeight": "16px", "fontWeight": "600" }],
+            "headline-lg": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+            "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+            "display-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body-md antialiased min-h-screen flex flex-col justify-between selection:bg-primary-container selection:text-on-primary-container pb-20">
+<!-- TopAppBar -->
+<header class="bg-surface dark:bg-inverse-surface shadow-sm dark:shadow-none flex justify-between items-center w-full px-4 h-16 sticky top-0 z-40">
+<button class="text-primary dark:text-inverse-primary p-2 rounded-full hover:bg-surface-container dark:hover:bg-inverse-surface active:scale-98 transition-all duration-200">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<h1 class="font-headline-lg text-headline-lg font-bold text-primary dark:text-inverse-primary">StayEase</h1>
+<button class="text-primary dark:text-inverse-primary p-2 rounded-full hover:bg-surface-container dark:hover:bg-inverse-surface active:scale-98 transition-all duration-200">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-1 max-w-md w-full mx-auto px-4 py-6 space-y-6 mb-16">
+<!-- Booking Confirmation Card -->
+<section class="bg-success-container text-on-success-container rounded-xl p-5 shadow-sm space-y-4 relative overflow-hidden">
+<div class="absolute -right-6 -bottom-6 opacity-10 pointer-events-none">
+<span class="material-symbols-outlined text-9xl">check_circle</span>
+</div>
+<div class="flex items-center space-x-3">
+<div class="w-10 h-10 rounded-full bg-success text-on-success flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">check</span>
+</div>
+<div>
+<span class="text-xs font-bold uppercase tracking-wider text-success opacity-90">Success</span>
+<h2 class="font-headline-md text-headline-md text-on-success-container">Booking Confirmed!</h2>
+</div>
+</div>
+<div class="bg-white/60 dark:bg-black/10 rounded-lg p-3 space-y-1 backdrop-blur-sm">
+<div class="flex justify-between text-body-sm">
+<span class="opacity-80">Booking ID:</span>
+<span class="font-tabular-nums font-bold">#SE-849201</span>
+</div>
+<div class="flex justify-between text-body-sm">
+<span class="opacity-80">Check-in Instructions:</span>
+<span class="font-medium text-right">Standard 3:00 PM • ID required</span>
+</div>
+</div>
+<button class="w-full bg-success text-on-success hover:opacity-95 font-label-lg py-3 px-4 rounded-lg flex items-center justify-center space-x-2 shadow-sm active:scale-98 transition-all duration-200">
+<span class="material-symbols-outlined">download</span>
+<span>Download Voucher</span>
+</button>
+</section>
+<!-- My Trips Header & Segmented Tabs -->
+<div class="space-y-4">
+<div class="flex items-center justify-between">
+<h3 class="font-headline-md text-headline-md text-on-surface">My Trips</h3>
+<span class="text-body-sm text-on-surface-variant">3 Bookings</span>
+</div>
+<!-- Segmented Tab Control -->
+<div class="flex bg-surface-container rounded-lg p-1 space-x-1">
+<button class="flex-1 py-2 text-center text-label-md font-semibold bg-primary text-on-primary rounded-md shadow-sm transition-all">Upcoming</button>
+<button class="flex-1 py-2 text-center text-label-md font-semibold text-on-surface-variant hover:text-on-surface transition-all">Completed</button>
+<button class="flex-1 py-2 text-center text-label-md font-semibold text-on-surface-variant hover:text-on-surface transition-all">Cancelled</button>
+</div>
+</div>
+<!-- Trip Cards List -->
+<div class="space-y-4">
+<!-- Trip Card 1 (Upcoming - Featured) -->
+<div class="bg-surface-container-lowest rounded-xl p-4 shadow-sm border border-outline-variant/30 space-y-4 hover:shadow-md transition-all">
+<div class="flex space-x-3">
+<div class="w-20 h-20 rounded-lg bg-cover bg-center flex-shrink-0" data-alt="A detailed photograph of a luxurious modern hotel room with minimalist Scandinavian decor, featuring a king-size bed with crisp white linens, warm ambient lighting, and large floor-to-ceiling windows overlooking a vibrant city skyline. The color palette consists of soft neutrals and deep navy accents with clean minimalist styling." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuA473a5Z5hYeqam63xVs8hZex-uRgvoKy39tZ9bwOb9ydAgcuKj1Redz14S9POIwAoTR6U-2vN-9Nog6IjydW3iIGBGxh5qG3tVRVLK6qikZG1Hq32dDXkKNhwL36NC18uAv9CGtb8-_D_qkDER3cLFMldWzievJFzM31F5gOTQVYCEnAWdcyKT_DxOJLVfD7LOZSNV6-iyGEpH6vaSbyIj5gQMhCXggesmW4gtPu8')"></div>
+<div class="flex-1 min-w-0">
+<div class="flex items-start justify-between">
+<span class="bg-primary-fixed text-on-primary-fixed text-body-sm px-2 py-0.5 rounded-full font-semibold">Upcoming</span>
+<span class="font-tabular-nums text-body-sm font-bold text-primary">$420</span>
+</div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface truncate mt-1">Grand Luxe Urban Resort</h4>
+<p class="text-body-sm text-on-surface-variant truncate flex items-center mt-0.5">
+<span class="material-symbols-outlined text-xs mr-1">location_on</span>
+              New York, USA
+            </p>
+</div>
+</div>
+<div class="border-t border-surface-variant pt-3 flex items-center justify-between text-body-sm text-on-surface-variant">
+<div class="flex items-center space-x-1">
+<span class="material-symbols-outlined text-sm">calendar_month</span>
+<span class="font-tabular-nums">Oct 12 - Oct 15</span>
+</div>
+<span class="font-tabular-nums">3 nights</span>
+</div>
+<div class="grid grid-cols-3 gap-2 pt-1">
+<button class="bg-primary-container text-on-primary-container text-label-md py-2 px-2 rounded-lg font-semibold flex items-center justify-center space-x-1 hover:opacity-90 active:scale-98 transition-all">
+<span class="material-symbols-outlined text-sm">visibility</span>
+<span>View</span>
+</button>
+<button class="bg-surface-container text-on-surface text-label-md py-2 px-2 rounded-lg font-semibold flex items-center justify-center space-x-1 hover:bg-surface-variant active:scale-98 transition-all">
+<span class="material-symbols-outlined text-sm">edit</span>
+<span>Modify</span>
+</button>
+<button class="bg-error-container text-on-error-container text-label-md py-2 px-2 rounded-lg font-semibold flex items-center justify-center space-x-1 hover:opacity-90 active:scale-98 transition-all">
+<span class="material-symbols-outlined text-sm">cancel</span>
+<span>Cancel</span>
+</button>
+</div>
+</div>
+<!-- Trip Card 2 (Upcoming) -->
+<div class="bg-surface-container-lowest rounded-xl p-4 shadow-sm border border-outline-variant/30 space-y-4 hover:shadow-md transition-all">
+<div class="flex space-x-3">
+<div class="w-20 h-20 rounded-lg bg-cover bg-center flex-shrink-0" data-alt="A detailed image of a cozy boutique hotel exterior surrounded by lush tropical gardens, featuring warm glowing lanterns, wooden architecture, and a serene pathway leading to the main lobby under a clear sunset sky." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCiZzLPR7WrHVV1tu3V3oytPBj2PzIivtM78ZoWABPDKBkykmgpRiW7R1pWIVZ_KKf-Y-pAszmIZzIIqLD01De-z7NhkfPp8RhzqF7-t8PY5yfc5DE7Xz7wDFHsQiKRyUkdgiU3qjQ-EYcf7dtAzgX04iEj2KT5ELAKnQMjrKXqQ5N72ElAbr-8suG9Kf1KNgrh9NblfV7kJNz3w7AfXljL84ULtDywovICABJ5JxI')"></div>
+<div class="flex-1 min-w-0">
+<div class="flex items-start justify-between">
+<span class="bg-primary-fixed text-on-primary-fixed text-body-sm px-2 py-0.5 rounded-full font-semibold">Upcoming</span>
+<span class="font-tabular-nums text-body-sm font-bold text-primary">$285</span>
+</div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface truncate mt-1">Azure Seaside Villa</h4>
+<p class="text-body-sm text-on-surface-variant truncate flex items-center mt-0.5">
+<span class="material-symbols-outlined text-xs mr-1">location_on</span>
+              Miami, Florida
+            </p>
+</div>
+</div>
+<div class="border-t border-surface-variant pt-3 flex items-center justify-between text-body-sm text-on-surface-variant">
+<div class="flex items-center space-x-1">
+<span class="material-symbols-outlined text-sm">calendar_month</span>
+<span class="font-tabular-nums">Nov 02 - Nov 05</span>
+</div>
+<span class="font-tabular-nums">3 nights</span>
+</div>
+<div class="grid grid-cols-3 gap-2 pt-1">
+<button class="bg-primary-container text-on-primary-container text-label-md py-2 px-2 rounded-lg font-semibold flex items-center justify-center space-x-1 hover:opacity-90 active:scale-98 transition-all">
+<span class="material-symbols-outlined text-sm">visibility</span>
+<span>View</span>
+</button>
+<button class="bg-surface-container text-on-surface text-label-md py-2 px-2 rounded-lg font-semibold flex items-center justify-center space-x-1 hover:bg-surface-variant active:scale-98 transition-all">
+<span class="material-symbols-outlined text-sm">edit</span>
+<span>Modify</span>
+</button>
+<button class="bg-error-container text-on-error-container text-label-md py-2 px-2 rounded-lg font-semibold flex items-center justify-center space-x-1 hover:opacity-90 active:scale-98 transition-all">
+<span class="material-symbols-outlined text-sm">cancel</span>
+<span>Cancel</span>
+</button>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-2 py-2 pb-safe bg-surface dark:bg-inverse-surface shadow-lg dark:shadow-none">
+<!-- Explore (Inactive) -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant px-4 py-2 hover:bg-surface-container dark:hover:bg-inverse-surface hover:text-on-surface dark:hover:text-inverse-on-surface rounded-xl transition-all" href="#">
+<span class="material-symbols-outlined">explore</span>
+<span class="font-label-md text-label-md mt-1">Explore</span>
+</a>
+<!-- Search (Inactive) -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant px-4 py-2 hover:bg-surface-container dark:hover:bg-inverse-surface hover:text-on-surface dark:hover:text-inverse-on-surface rounded-xl transition-all" href="#">
+<span class="material-symbols-outlined">search</span>
+<span class="font-label-md text-label-md mt-1">Search</span>
+</a>
+<!-- Trips (Active) -->
+<a class="flex flex-col items-center justify-center bg-secondary-container dark:bg-secondary text-on-secondary-container dark:text-on-secondary rounded-2xl px-4 py-2 active:scale-98 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">luggage</span>
+<span class="font-label-md text-label-md mt-1">Trips</span>
+</a>
+<!-- Profile (Inactive) -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant px-4 py-2 hover:bg-surface-container dark:hover:bg-inverse-surface hover:text-on-surface dark:hover:text-inverse-on-surface rounded-xl transition-all" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-md text-label-md mt-1">Profile</span>
+</a>
+</nav>
+</body></html>

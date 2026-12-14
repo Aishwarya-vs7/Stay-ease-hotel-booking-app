@@ -1,0 +1,355 @@
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>StayEase - Mobile Home &amp; Hotel Search</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&amp;family=Inter:wght@400;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+              "surface-container": "#eceef1",
+              "secondary-fixed-dim": "#ffb4a3",
+              "error": "#ba1a1a",
+              "secondary": "#b52603",
+              "primary-fixed": "#d5e3ff",
+              "primary": "#005cab",
+              "primary-container": "#0075d7",
+              "surface-bright": "#f7f9fc",
+              "surface-tint": "#005fb0",
+              "surface-container-high": "#e6e8eb",
+              "surface-container-lowest": "#ffffff",
+              "on-secondary": "#ffffff",
+              "surface-dim": "#d8dadd",
+              "on-secondary-fixed": "#3d0600",
+              "surface-variant": "#e0e3e6",
+              "inverse-primary": "#a6c8ff",
+              "outline": "#707785",
+              "on-primary": "#ffffff",
+              "on-surface-variant": "#404754",
+              "on-tertiary-container": "#fefcff",
+              "on-tertiary-fixed-variant": "#3f465c",
+              "outline-variant": "#c0c7d6",
+              "on-primary-container": "#fefcff",
+              "surface-container-highest": "#e0e3e6",
+              "primary-fixed-dim": "#a6c8ff",
+              "on-secondary-container": "#570c00",
+              "secondary-fixed": "#ffdad2",
+              "on-surface": "#191c1e",
+              "on-secondary-fixed-variant": "#8c1900",
+              "secondary-container": "#fd5835",
+              "on-background": "#191c1e",
+              "on-primary-fixed": "#001c3b",
+              "error-container": "#ffdad6",
+              "tertiary": "#545c72",
+              "inverse-surface": "#2d3133",
+              "inverse-on-surface": "#eff1f4",
+              "on-tertiary": "#ffffff",
+              "tertiary-container": "#6c748b",
+              "tertiary-fixed-dim": "#bec6e0",
+              "surface-container-low": "#f2f4f7",
+              "on-error": "#ffffff",
+              "on-primary-fixed-variant": "#004786",
+              "surface": "#f7f9fc",
+              "on-error-container": "#93000a",
+              "background": "#f7f9fc",
+              "on-tertiary-fixed": "#131b2e",
+              "tertiary-fixed": "#dae2fd"
+            },
+            "borderRadius": {
+              "DEFAULT": "0.25rem",
+              "lg": "0.5rem",
+              "xl": "0.75rem",
+              "full": "9999px"
+            },
+            "spacing": {
+              "margin": "1rem",
+              "space-md": "1rem",
+              "gutter": "1rem",
+              "space-sm": "0.5rem",
+              "space-xs": "0.25rem",
+              "space-lg": "1.5rem",
+              "space-xl": "2rem"
+            },
+            "fontFamily": {
+              "tabular-nums": ["Inter"],
+              "body-sm": ["Inter"],
+              "headline-sm": ["Plus Jakarta Sans"],
+              "label-lg": ["Inter"],
+              "label-md": ["Inter"],
+              "headline-lg": ["Plus Jakarta Sans"],
+              "headline-md": ["Plus Jakarta Sans"],
+              "display-lg": ["Plus Jakarta Sans"],
+              "body-md": ["Inter"],
+              "body-lg": ["Inter"]
+            },
+            "fontSize": {
+              "tabular-nums": ["14px", {"lineHeight": "20px", "fontWeight": "600"}],
+              "body-sm": ["12px", {"lineHeight": "16px", "fontWeight": "400"}],
+              "headline-sm": ["16px", {"lineHeight": "24px", "fontWeight": "600"}],
+              "label-lg": ["14px", {"lineHeight": "20px", "fontWeight": "600"}],
+              "label-md": ["12px", {"lineHeight": "16px", "fontWeight": "600"}],
+              "headline-lg": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+              "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+              "display-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+              "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+              "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface font-body-md antialiased selection:bg-primary-fixed selection:text-on-primary-fixed pb-24">
+<!-- TopAppBar -->
+<header class="bg-surface dark:bg-inverse-surface shadow-sm dark:shadow-none sticky top-0 z-40 flex justify-between items-center w-full px-4 h-16">
+<div class="flex items-center gap-3">
+<button aria-label="Menu" class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container dark:hover:bg-inverse-surface transition-colors">
+<span class="material-symbols-outlined text-on-surface dark:text-inverse-on-surface">menu</span>
+</button>
+<h1 class="font-headline-lg text-headline-lg font-bold text-primary dark:text-inverse-primary">StayEase</h1>
+</div>
+<div class="flex items-center gap-2">
+<div class="bg-surface-container-high dark:bg-inverse-surface text-on-surface dark:text-inverse-on-surface font-label-md px-3 py-1.5 rounded-full flex items-center gap-1">
+<span>INR · EN</span>
+</div>
+<button aria-label="Notifications" class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container dark:hover:bg-inverse-surface transition-colors relative">
+<span class="material-symbols-outlined text-on-surface dark:text-inverse-on-surface">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-secondary rounded-full"></span>
+</button>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="px-4 py-4 space-y-6 max-w-lg mx-auto">
+<!-- Compact Floating Search Card -->
+<section class="bg-surface-container-lowest rounded-xl shadow-lg p-4 space-y-4 border border-outline-variant/20">
+<!-- Destination Input -->
+<div class="flex items-center gap-3 p-3 bg-surface-container-low rounded-lg border border-outline-variant/30">
+<span class="material-symbols-outlined text-primary">location_on</span>
+<div class="flex-1">
+<label class="block font-body-sm text-on-surface-variant">Where to?</label>
+<input class="w-full bg-transparent font-headline-sm text-on-surface border-none p-0 focus:ring-0" type="text" value="Goa, India"/>
+</div>
+</div>
+<!-- Date Chips Side-by-Side -->
+<div class="grid grid-cols-2 gap-3">
+<div class="flex items-center gap-2 p-3 bg-surface-container-low rounded-lg border border-outline-variant/30">
+<span class="material-symbols-outlined text-primary">calendar_month</span>
+<div>
+<span class="block font-body-sm text-on-surface-variant">Check-in - Out</span>
+<span class="font-label-md text-on-surface">14 Aug – 17 Aug</span>
+</div>
+</div>
+<div class="flex items-center gap-2 p-3 bg-surface-container-low rounded-lg border border-outline-variant/30">
+<span class="material-symbols-outlined text-primary">group</span>
+<div>
+<span class="block font-body-sm text-on-surface-variant">Guests &amp; Room</span>
+<span class="font-label-md text-on-surface">2 Adults · 1 Room</span>
+</div>
+</div>
+</div>
+<!-- Search CTA -->
+<button class="w-full bg-primary hover:bg-primary-container text-on-primary font-label-lg py-3.5 px-4 rounded-lg flex items-center justify-center gap-2 shadow-md transition-all active:scale-[0.98]">
+<span class="material-symbols-outlined">search</span>
+<span>SEARCH HOTELS</span>
+</button>
+</section>
+<!-- Horizontal Swipeable Promo Banner Strip -->
+<section class="space-y-2">
+<div class="flex justify-between items-center">
+<h2 class="font-headline-md text-on-surface">Super Offers &amp; Bank Discounts</h2>
+<span class="font-body-sm text-primary font-semibold">Swipe</span>
+</div>
+<div class="flex gap-4 overflow-x-auto pb-2 no-scrollbar scroll-smooth">
+<!-- Promo Card 1 -->
+<div class="min-w-[280px] bg-gradient-to-br from-primary to-primary-container text-on-primary p-4 rounded-xl relative overflow-hidden shadow-md flex-shrink-0">
+<div class="absolute -right-6 -bottom-6 opacity-10">
+<span class="material-symbols-outlined text-[100px]">local_activity</span>
+</div>
+<span class="bg-secondary text-on-secondary font-body-sm px-2 py-0.5 rounded-full inline-block mb-2 font-semibold">20% OFF</span>
+<h3 class="font-headline-sm text-on-primary mb-1">Staycation Special</h3>
+<p class="font-body-sm text-primary-fixed mb-3">Get flat 20% discount on your first booking using code below.</p>
+<div class="flex items-center justify-between bg-white/10 backdrop-blur-md px-3 py-1.5 rounded-lg border border-white/20">
+<span class="font-label-lg tracking-wider font-bold">STAY20</span>
+<button class="text-xs bg-white text-primary font-semibold px-2 py-1 rounded">Copy</button>
+</div>
+</div>
+<!-- Promo Card 2 -->
+<div class="min-w-[280px] bg-gradient-to-br from-secondary-container to-secondary text-on-secondary p-4 rounded-xl relative overflow-hidden shadow-md flex-shrink-0">
+<div class="absolute -right-6 -bottom-6 opacity-10">
+<span class="material-symbols-outlined text-[100px]">credit_card</span>
+</div>
+<span class="bg-white text-secondary font-body-sm px-2 py-0.5 rounded-full inline-block mb-2 font-semibold">HDFC Bank Offer</span>
+<h3 class="font-headline-sm text-on-secondary mb-1">Save ₹1,500 Instantly</h3>
+<p class="font-body-sm text-secondary-fixed mb-3">Valid on all HDFC credit and debit card transactions.</p>
+<div class="flex items-center justify-between bg-white/10 backdrop-blur-md px-3 py-1.5 rounded-lg border border-white/20">
+<span class="font-label-lg tracking-wider font-bold">HDFC15</span>
+<button class="text-xs bg-white text-secondary font-semibold px-2 py-1 rounded">Copy</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Horizontal Scroll Row of Circular/Rounded Destination Cards -->
+<section class="space-y-3">
+<div class="flex justify-between items-center">
+<h2 class="font-headline-md text-on-surface">Top Destinations</h2>
+<a class="font-label-md text-primary" href="#">See all</a>
+</div>
+<div class="flex gap-4 overflow-x-auto pb-2 no-scrollbar">
+<!-- Goa -->
+<div class="flex flex-col items-center gap-2 flex-shrink-0 cursor-pointer group">
+<div class="w-20 h-20 rounded-full overflow-hidden shadow-md border-2 border-surface-container-high group-hover:border-primary transition-all">
+<img class="w-full h-full object-cover" data-alt="A sunny tropical beach in Goa with golden sand, crystal clear blue water, palm trees gently swaying in the coastal breeze, and bright daylight creating a vibrant holiday mood." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCDpGTYknDyGQpr1eTdGfMblw4-FJlemKhVuC6B_VyBLckzJki9QxqwqxbSwn-xcbnNLxJkJweS4S2a7yrGwe4ZW1CEqaBnO_nKMwdXi-jM07QbXszIljhwbqxQE4w_9NOqd6Np5TrgQEu-FV68GheS_d3fnQXXTXQ3cFgea8UyrAtXIVvT4pcsOPhDSa46NtPBDDa52Mz_Vl5I0qsgaeM7Simtq6CpDOsPkibQimU"/>
+</div>
+<span class="font-label-md text-on-surface font-semibold">Goa</span>
+<span class="font-body-sm text-on-surface-variant">From ₹2,400</span>
+</div>
+<!-- Jaipur -->
+<div class="flex flex-col items-center gap-2 flex-shrink-0 cursor-pointer group">
+<div class="w-20 h-20 rounded-full overflow-hidden shadow-md border-2 border-surface-container-high group-hover:border-primary transition-all">
+<img class="w-full h-full object-cover" data-alt="The magnificent Hawa Mahal in Jaipur showcasing intricate pink sandstone architecture against a clear bright blue sky during daytime with architectural photography style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBC9Y4mi4AKx9Vzs8xSL-SQErEqdp2u5OSgZXM2NCLLunJL28VBs12dgtffYrZwrSsQAp0N4byydTyilU_mQ5Y5YzKfqBGSdnvCRURLx9weXC3gRmmh3ifc-4Ohv1XIMlko3FMlhrXpkpCN80vRjjwDcrnwBdliK21MvIqALhhQSGhg5ZkNlqz-tUkJBYouMunSd0JfTcmLC9Cr-jpOH-lBAxMJJlZK0KL9fNWvBdo"/>
+</div>
+<span class="font-label-md text-on-surface font-semibold">Jaipur</span>
+<span class="font-body-sm text-on-surface-variant">From ₹1,800</span>
+</div>
+<!-- Munnar -->
+<div class="flex flex-col items-center gap-2 flex-shrink-0 cursor-pointer group">
+<div class="w-20 h-20 rounded-full overflow-hidden shadow-md border-2 border-surface-container-high group-hover:border-primary transition-all">
+<img class="w-full h-full object-cover" data-alt="Lush green tea plantations rolling across misty hills in Munnar Kerala with soft morning sunlight illuminating the scenic landscape." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA2qV4RcmSBifpnKUzpgqEd-ucQarE-NM0wS9pcKtj5zRe1v7QESUAlZ3MgLzI4Er98lLc6f79EB2bwFs_E66mWIw6JAOWfOB_raFwSQNNP4K-BkeQO4-Fr_uzdV4vEFuCBwskOiIJe4_xJpvhhDGVEmJMWsTrz2VhODKS_n23IAi0ZG4dcL_qTA_1j-HVOGWpOKvEbOEdG7AL1wi7ulo2LiAmQuxjlPVR2OZIJ_2s"/>
+</div>
+<span class="font-label-md text-on-surface font-semibold">Munnar</span>
+<span class="font-body-sm text-on-surface-variant">From ₹2,100</span>
+</div>
+<!-- Manali -->
+<div class="flex flex-col items-center gap-2 flex-shrink-0 cursor-pointer group">
+<div class="w-20 h-20 rounded-full overflow-hidden shadow-md border-2 border-surface-container-high group-hover:border-primary transition-all">
+<img class="w-full h-full object-cover" data-alt="Snow-capped Himalayan mountain peaks overlooking a pine forest valley in Manali with crisp bright daylight." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAYh-bfJ2v0EGabSIZ0w08hTfjO2em12bUrFeGJZ77HpVsqJntQe2lsMOpgXnPaUQo_q4KEGt8MpNGC41LZvelMM0XUgirn5mCealK8cpPOkKu2-aylrcjBciSKDtkxOGpcc593Xf4_LmP6wi4D4E_TNEULUp0DAg3xpbjpAatt7t9hztDLfzSw-CgX9nzP5D-OrfS81wRx-K03t9LiJRZZzt2I6S7h7oYTZlX8dFg"/>
+</div>
+<span class="font-label-md text-on-surface font-semibold">Manali</span>
+<span class="font-body-sm text-on-surface-variant">From ₹2,900</span>
+</div>
+<!-- Dubai -->
+<div class="flex flex-col items-center gap-2 flex-shrink-0 cursor-pointer group">
+<div class="w-20 h-20 rounded-full overflow-hidden shadow-md border-2 border-surface-container-high group-hover:border-primary transition-all">
+<img class="w-full h-full object-cover" data-alt="Modern futuristic skyscrapers in Dubai under a brilliant sunny sky with iconic architectural landmarks." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCvqP2p0FOfm5bioD44p1SBGCSYAJtqEaLrJtA2lBNumbzk0brSMLtqr5HDQeOBoxwai5lFI0kTmCv9brAtdPbgFGuDYtJi7o_g-W963ZePPyGodIkFeXahOszk0ChD1yCjKQDQMo8H3fFQl8rTMKKmx7sQ0iyIkosfPXK1AGEWPkbdECWT08ad_W60MjLAPe2VvyUJf3ZArHjw6brWgWFo9fUErVsvj7RHj335H-o"/>
+</div>
+<span class="font-label-md text-on-surface font-semibold">Dubai</span>
+<span class="font-body-sm text-on-surface-variant">From ₹6,500</span>
+</div>
+</div>
+</section>
+<!-- Vertical Feed of "Trending Stays Near You" Cards -->
+<section class="space-y-4">
+<div class="flex justify-between items-center">
+<h2 class="font-headline-md text-on-surface">Trending Stays Near You</h2>
+<span class="font-body-sm text-on-surface-variant">48 properties found</span>
+</div>
+<!-- Hotel Card 1 -->
+<div class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-md border border-outline-variant/20">
+<div class="relative h-48 w-full">
+<img class="w-full h-full object-cover" data-alt="A luxurious modern boutique hotel exterior and pool area at dusk, featuring warm ambient lighting reflecting off pristine waters, chic sun loungers, and sophisticated minimal architecture." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDfPFwZSrd6hH8Vsill7PTE5djGYgyZWMnmmAxL6ckCl3fFsvhWzBZYINxqFk3bGlEU5_GHXvlbwcxQ9BGNCZtk6YnbZc1LsIrdTtyY3bahUkAlG2jU-JdHgQZ5Ehi-sD4X6DKvYFq-vIvA9GdpITO5G5j0Iib_CUp4i_HTgNq4epBp1zKc9NJKh_len8LGEMrsIW9j-LLJE7GXz9tREFnw9kG2BIV-1oVzyUwhY8c"/>
+<div class="absolute top-3 left-3 bg-secondary text-on-secondary font-body-sm px-2.5 py-1 rounded-full font-semibold shadow">
+                        15% OFF TODAY
+                    </div>
+<button aria-label="Save" class="absolute top-3 right-3 w-9 h-9 bg-white/80 backdrop-blur-md rounded-full flex items-center justify-center text-on-surface shadow">
+<span class="material-symbols-outlined text-[20px]">favorite</span>
+</button>
+</div>
+<div class="p-4 space-y-2">
+<div class="flex justify-between items-start">
+<div>
+<h3 class="font-headline-sm text-on-surface">The Coastal Grand Resort</h3>
+<p class="font-body-sm text-on-surface-variant flex items-center gap-1 mt-0.5">
+<span class="material-symbols-outlined text-[14px]">location_on</span>
+                                Candolim, Goa · 1.2 km from beach
+                            </p>
+</div>
+<div class="text-right">
+<span class="bg-primary-fixed text-on-primary-fixed font-label-md px-2 py-0.5 rounded">4.8</span>
+<span class="block font-body-sm text-on-surface-variant mt-0.5">(1.2k reviews)</span>
+</div>
+</div>
+<div class="pt-2 border-t border-outline-variant/20 flex justify-between items-center">
+<div>
+<span class="font-headline-sm text-primary font-bold">₹4,899</span>
+<span class="font-body-sm text-on-surface-variant line-through ml-1">₹5,750</span>
+<span class="block font-body-sm text-on-surface-variant">+ ₹499 taxes · per night</span>
+</div>
+<button class="bg-primary hover:bg-primary-container text-on-primary font-label-md px-4 py-2 rounded-lg transition-all">
+                            Book Now
+                        </button>
+</div>
+</div>
+</div>
+<!-- Hotel Card 2 -->
+<div class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-md border border-outline-variant/20">
+<div class="relative h-48 w-full">
+<img class="w-full h-full object-cover" data-alt="A tranquil heritage villa resort nestled amidst lush green hills with traditional wooden architecture, glowing lanterns, and an inviting serene atmosphere." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDrMBVBx6lEQpJCIb_iZ5AU53wwZYYMVIqVNKElMEd_VLvjVnc5PwV-fhrkFOIFuzv93pRmoprbg1_X1f9TqKQKMsAw1U3va-QnL6p5LZ0N9pkoFgvCm65-wLrni3Kxk1K4ketG58bgtnD7sClPrvN0lS7D417TFz6eLdoZBKlpRhIz-19KohIQrSKtq_02LbtxPhQig8Bbmh0O396allzfGqc74hArGhb-lBnIMCQ"/>
+<div class="absolute top-3 left-3 bg-secondary text-on-secondary font-body-sm px-2.5 py-1 rounded-full font-semibold shadow">
+                        Free Breakfast
+                    </div>
+<button aria-label="Save" class="absolute top-3 right-3 w-9 h-9 bg-white/80 backdrop-blur-md rounded-full flex items-center justify-center text-on-surface shadow">
+<span class="material-symbols-outlined text-[20px]">favorite</span>
+</button>
+</div>
+<div class="p-4 space-y-2">
+<div class="flex justify-between items-start">
+<div>
+<h3 class="font-headline-sm text-on-surface">Heritage Palm Grove Villa</h3>
+<p class="font-body-sm text-on-surface-variant flex items-center gap-1 mt-0.5">
+<span class="material-symbols-outlined text-[14px]">location_on</span>
+                                Assagao, Goa · Peaceful retreat
+                            </p>
+</div>
+<div class="text-right">
+<span class="bg-primary-fixed text-on-primary-fixed font-label-md px-2 py-0.5 rounded">4.9</span>
+<span class="block font-body-sm text-on-surface-variant mt-0.5">(840 reviews)</span>
+</div>
+</div>
+<div class="pt-2 border-t border-outline-variant/20 flex justify-between items-center">
+<div>
+<span class="font-headline-sm text-primary font-bold">₹6,200</span>
+<span class="font-body-sm text-on-surface-variant line-through ml-1">₹7,500</span>
+<span class="block font-body-sm text-on-surface-variant">+ ₹620 taxes · per night</span>
+</div>
+<button class="bg-primary hover:bg-primary-container text-on-primary font-label-md px-4 py-2 rounded-lg transition-all">
+                            Book Now
+                        </button>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-2 py-2 pb-safe bg-surface dark:bg-inverse-surface shadow-lg dark:shadow-none">
+<!-- Explore Tab (Active) -->
+<a class="flex flex-col items-center justify-center bg-secondary-container dark:bg-secondary text-on-secondary-container dark:text-on-secondary rounded-2xl px-4 py-2 transition-all active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">explore</span>
+<span class="font-label-md mt-0.5">Explore</span>
+</a>
+<!-- My Trips Tab -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant px-4 py-2 hover:bg-surface-container dark:hover:bg-inverse-surface hover:text-on-surface transition-all active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined">luggage</span>
+<span class="font-label-md mt-0.5">My Trips</span>
+</a>
+<!-- Saved Tab -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant px-4 py-2 hover:bg-surface-container dark:hover:bg-inverse-surface hover:text-on-surface transition-all active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined">favorite</span>
+<span class="font-label-md mt-0.5">Saved</span>
+</a>
+<!-- Profile Tab -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant px-4 py-2 hover:bg-surface-container dark:hover:bg-inverse-surface hover:text-on-surface transition-all active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-md mt-0.5">Profile</span>
+</a>
+</nav>
+</body></html>

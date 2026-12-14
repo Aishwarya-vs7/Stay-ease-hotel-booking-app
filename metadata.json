@@ -1,0 +1,6 @@
+{
+  "name": "StayEase",
+  "description": "Curated coastal and luxury hotel search, room selection, and seamless trip management.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>StayEase - Hotel Search Results</title>
+<!-- Tailwind CSS Configuration -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-container": "#eceef1",
+            "secondary-fixed-dim": "#ffb4a3",
+            "error": "#ba1a1a",
+            "secondary": "#b52603",
+            "primary-fixed": "#d5e3ff",
+            "primary": "#005cab",
+            "primary-container": "#0075d7",
+            "surface-bright": "#f7f9fc",
+            "surface-tint": "#005fb0",
+            "surface-container-high": "#e6e8eb",
+            "surface-container-lowest": "#ffffff",
+            "on-secondary": "#ffffff",
+            "surface-dim": "#d8dadd",
+            "on-secondary-fixed": "#3d0600",
+            "surface-variant": "#e0e3e6",
+            "inverse-primary": "#a6c8ff",
+            "outline": "#707785",
+            "on-primary": "#ffffff",
+            "on-surface-variant": "#404754",
+            "on-tertiary-container": "#fefcff",
+            "on-tertiary-fixed-variant": "#3f465c",
+            "outline-variant": "#c0c7d6",
+            "on-primary-container": "#fefcff",
+            "surface-container-highest": "#e0e3e6",
+            "primary-fixed-dim": "#a6c8ff",
+            "on-secondary-container": "#570c00",
+            "secondary-fixed": "#ffdad2",
+            "on-surface": "#191c1e",
+            "on-secondary-fixed-variant": "#8c1900",
+            "secondary-container": "#fd5835",
+            "on-background": "#191c1e",
+            "on-primary-fixed": "#001c3b",
+            "error-container": "#ffdad6",
+            "tertiary": "#545c72",
+            "inverse-surface": "#2d3133",
+            "inverse-on-surface": "#eff1f4",
+            "on-tertiary": "#ffffff",
+            "tertiary-container": "#6c748b",
+            "tertiary-fixed-dim": "#bec6e0",
+            "surface-container-low": "#f2f4f7",
+            "on-error": "#ffffff",
+            "on-primary-fixed-variant": "#004786",
+            "surface": "#f7f9fc",
+            "on-error-container": "#93000a",
+            "background": "#f7f9fc",
+            "on-tertiary-fixed": "#131b2e",
+            "tertiary-fixed": "#dae2fd"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "margin": "1rem",
+            "space-md": "1rem",
+            "gutter": "1rem",
+            "space-sm": "0.5rem",
+            "space-xs": "0.25rem",
+            "space-lg": "1.5rem",
+            "space-xl": "2rem"
+          },
+          "fontFamily": {
+            "tabular-nums": ["Inter"],
+            "body-sm": ["Inter"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "label-lg": ["Inter"],
+            "label-md": ["Inter"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "display-lg": ["Plus Jakarta Sans"],
+            "body-md": ["Inter"],
+            "body-lg": ["Inter"]
+          },
+          "fontSize": {
+            "tabular-nums": ["14px", { "lineHeight": "20px", "fontWeight": "600" }],
+            "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+            "headline-sm": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "600" }],
+            "label-md": ["12px", { "lineHeight": "16px", "fontWeight": "600" }],
+            "headline-lg": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+            "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+            "display-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }]
+          }
+        }
+      }
+    }
+  </script>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Plus+Jakarta+Sans:wght@100..900&display=swap" rel="stylesheet"/>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    .material-symbols-filled {
+      font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    /* Hide scrollbar for chrome, safari and opera */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    /* Hide scrollbar for IE, Edge and Firefox */
+    .no-scrollbar {
+      -ms-overflow-style: none;  /* IE and Edge */
+      scrollbar-width: none;  /* Firefox */
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body-md antialiased min-h-screen flex flex-col items-center">
+<!-- Mobile Frame Wrapper -->
+<div class="w-full max-w-md bg-surface min-h-screen flex flex-col relative shadow-xl pb-24">
+<!-- Top Navigation Bar -->
+<header class="sticky top-0 z-40 bg-surface dark:bg-inverse-surface shadow-sm dark:shadow-none flex flex-col w-full">
+<div class="flex justify-between items-center w-full px-4 h-16">
+<button aria-label="Go back" class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container transition-colors text-on-surface">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<!-- Summary Pill -->
+<div class="flex items-center bg-surface-container px-3 py-1.5 rounded-full space-x-2 shadow-sm border border-outline-variant/30 flex-1 mx-2 cursor-pointer hover:bg-surface-container-high transition-colors">
+<div class="flex flex-col text-left overflow-hidden">
+<span class="font-headline-sm text-on-surface text-xs truncate">Goa · 14–17 Aug · 2 Guests</span>
+</div>
+<span class="material-symbols-outlined text-primary text-sm ml-auto">edit</span>
+</div>
+<button aria-label="Notifications" class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container transition-colors text-on-surface">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+</div>
+<!-- Filter & Sort Pill Bar -->
+<div class="flex overflow-x-auto no-scrollbar px-4 pb-3 space-x-2 w-full">
+<button class="flex items-center space-x-1 bg-surface-container-lowest border border-outline-variant text-on-surface px-3 py-1.5 rounded-full text-label-md shrink-0 shadow-xs hover:border-primary transition-colors">
+<span class="material-symbols-outlined text-base">tune</span>
+<span>Sort</span>
+</button>
+<button class="flex items-center space-x-1 bg-primary text-on-primary px-3 py-1.5 rounded-full text-label-md shrink-0 shadow-xs">
+<span>Price</span>
+<span class="material-symbols-outlined text-base">expand_more</span>
+</button>
+<button class="flex items-center space-x-1 bg-surface-container-lowest border border-outline-variant text-on-surface px-3 py-1.5 rounded-full text-label-md shrink-0 shadow-xs hover:border-primary transition-colors">
+<span>Star Rating</span>
+<span class="material-symbols-outlined text-base">star</span>
+</button>
+<button class="flex items-center space-x-1 bg-surface-container-lowest border border-outline-variant text-on-surface px-3 py-1.5 rounded-full text-label-md shrink-0 shadow-xs hover:border-primary transition-colors">
+<span>Free Cancellation</span>
+</button>
+<button class="flex items-center space-x-1 bg-surface-container-lowest border border-outline-variant text-on-surface px-3 py-1.5 rounded-full text-label-md shrink-0 shadow-xs hover:border-primary transition-colors">
+<span>Breakfast Included</span>
+</button>
+</div>
+</header>
+<!-- Main Content Feed -->
+<main class="flex-1 px-4 py-4 space-y-4">
+<!-- Hotel Card 1 -->
+<article class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm border border-outline-variant/20 flex flex-col">
+<!-- 16:9 Image container -->
+<div class="relative w-full aspect-video bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="A modern luxury beach resort hotel exterior in Goa featuring pristine white architecture, lush palm trees, crystal clear swimming pool reflecting the bright sunny tropical sky, high-end travel photography aesthetic with vibrant natural lighting and warm coastal mood." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDJFm1fWWgHkwLwhQbFeswhy93otUVMt_fJz2oB6ODCysA_7VQVcES3CU_OxX_d1jZsgo2clmnxdZ69uN6w-YOOnbcB1fgWjAh1P_zq1MMNh6BtQsRjARS-nQ_u_Z7DdvFkGXZve1bcF5-Ql4Tu-IDfw2erx7FYTK13R9lwr9whDT8fgOd-RKp0fqaRO58L0r68KVg5koIdpp8KzaW3Oo2GxfGMukpAmfDEnXnT0Qk"/>
+<!-- Wishlist Heart Icon -->
+<button aria-label="Save to wishlist" class="absolute top-3 right-3 w-9 h-9 bg-inverse-surface/40 backdrop-blur-md rounded-full flex items-center justify-center text-white hover:bg-inverse-surface/60 transition-colors">
+<span class="material-symbols-outlined text-xl">favorite</span>
+</button>
+<!-- Rating Pill -->
+<div class="absolute bottom-3 left-3 bg-surface-container-lowest/90 backdrop-blur-md px-2.5 py-1 rounded-full flex items-center space-x-1 shadow-sm">
+<span class="material-symbols-filled text-amber-500 text-sm">star</span>
+<span class="font-tabular-nums text-on-surface text-xs font-bold">4.6/5 Excellent</span>
+</div>
+<!-- Deal Badge -->
+<div class="absolute top-3 left-3 bg-secondary-container text-on-secondary-container px-2.5 py-0.5 rounded-full text-xs font-bold shadow-sm">
+            20% Off Today
+          </div>
+</div>
+<!-- Card Content -->
+<div class="p-4 flex flex-col space-y-3">
+<div class="flex justify-between items-start">
+<div>
+<h2 class="font-headline-md text-on-surface">The Grand Sunset Resort & Spa</h2>
+<p class="text-body-sm text-on-surface-variant flex items-center mt-0.5">
+<span class="material-symbols-outlined text-sm mr-1 text-primary">location_on</span>
+                Baga Beach · 350m from shore
+              </p>
+</div>
+</div>
+<!-- Compact Amenity Tags -->
+<div class="flex flex-wrap gap-1.5">
+<span class="bg-surface-container px-2.5 py-1 rounded-md text-body-sm text-on-surface-variant">Free Wi-Fi</span>
+<span class="bg-surface-container px-2.5 py-1 rounded-md text-body-sm text-on-surface-variant">Beachfront Pool</span>
+<span class="bg-surface-container px-2.5 py-1 rounded-md text-body-sm text-on-surface-variant">Spa & Wellness</span>
+</div>
+<!-- Pricing & Action Row -->
+<div class="flex items-end justify-between pt-2 border-t border-outline-variant/20">
+<div>
+<div class="flex items-center space-x-2">
+<span class="text-body-sm text-on-surface-variant line-through font-tabular-nums">₹12,500</span>
+<span class="bg-error-container text-on-error-container text-xs px-1.5 py-0.2 rounded font-bold">Save ₹2,500</span>
+</div>
+<div class="flex items-baseline space-x-1">
+<span class="font-headline-lg text-primary font-tabular-nums">₹9,999</span>
+<span class="text-body-sm text-on-surface-variant">/ night</span>
+</div>
+<span class="text-body-sm text-outline block text-[10px]">Includes taxes & fees</span>
+</div>
+<button class="bg-primary hover:bg-primary-container text-on-primary px-4 py-2.5 rounded-lg text-label-lg transition-colors shadow-sm active:scale-98">
+              View Rooms
+            </button>
+</div>
+</div>
+</article>
+<!-- Hotel Card 2 -->
+<article class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm border border-outline-variant/20 flex flex-col">
+<!-- 16:9 Image container -->
+<div class="relative w-full aspect-video bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="An exquisite boutique heritage hotel in Goa featuring traditional Portuguese-style architecture with bright yellow walls, white trim, terracotta roof tiles, surrounded by lush tropical gardens and a serene outdoor swimming pool under warm golden hour sunlight." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBdG83ERALtfpiEYGs3ubiOeorcZV4TFkokr3TPsx1Rm0hqyeUPHi31aTvKIMRC0wIZ0bBnZANYooRO65Kc7FGCgi9TmD293uwloqz4ciApQSOMnnj4XIAAOCbG5BFFwn_QkBv8GeVcRwF_MZYbjvF01CaWcoeQVz0s2cBor9c1o8STpGfLUNMbvO2NsJDa47sP3LWcR3N78_X7ZFIMPZuJVIxgw5vgkl6rTgeEgog"/>
+<!-- Wishlist Heart Icon -->
+<button aria-label="Save to wishlist" class="absolute top-3 right-3 w-9 h-9 bg-inverse-surface/40 backdrop-blur-md rounded-full flex items-center justify-center text-white hover:bg-inverse-surface/60 transition-colors">
+<span class="material-symbols-outlined text-xl">favorite</span>
+</button>
+<!-- Rating Pill -->
+<div class="absolute bottom-3 left-3 bg-surface-container-lowest/90 backdrop-blur-md px-2.5 py-1 rounded-full flex items-center space-x-1 shadow-sm">
+<span class="material-symbols-filled text-amber-500 text-sm">star</span>
+<span class="font-tabular-nums text-on-surface text-xs font-bold">4.8/5 Exceptional</span>
+</div>
+</div>
+<!-- Card Content -->
+<div class="p-4 flex flex-col space-y-3">
+<div class="flex justify-between items-start">
+<div>
+<h2 class="font-headline-md text-on-surface">Casa Palms Heritage Villa</h2>
+<p class="text-body-sm text-on-surface-variant flex items-center mt-0.5">
+<span class="material-symbols-outlined text-sm mr-1 text-primary">location_on</span>
+                Candolim · 1.2 km from beach
+              </p>
+</div>
+</div>
+<!-- Compact Amenity Tags -->
+<div class="flex flex-wrap gap-1.5">
+<span class="bg-surface-container px-2.5 py-1 rounded-md text-body-sm text-on-surface-variant">Breakfast Included</span>
+<span class="bg-surface-container px-2.5 py-1 rounded-md text-body-sm text-on-surface-variant">Free Cancellation</span>
+<span class="bg-surface-container px-2.5 py-1 rounded-md text-body-sm text-on-surface-variant">Heritage Stay</span>
+</div>
+<!-- Pricing & Action Row -->
+<div class="flex items-end justify-between pt-2 border-t border-outline-variant/20">
+<div>
+<div class="flex items-center space-x-2">
+<span class="text-body-sm text-on-surface-variant line-through font-tabular-nums">₹8,400</span>
+</div>
+<div class="flex items-baseline space-x-1">
+<span class="font-headline-lg text-primary font-tabular-nums">₹7,200</span>
+<span class="text-body-sm text-on-surface-variant">/ night</span>
+</div>
+<span class="text-body-sm text-outline block text-[10px]">Includes taxes & fees</span>
+</div>
+<button class="bg-primary hover:bg-primary-container text-on-primary px-4 py-2.5 rounded-lg text-label-lg transition-colors shadow-sm active:scale-98">
+              View Rooms
+            </button>
+</div>
+</div>
+</article>
+<!-- Hotel Card 3 -->
+<article class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm border border-outline-variant/20 flex flex-col">
+<!-- 16:9 Image container -->
+<div class="relative w-full aspect-video bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="A trendy coastal lifestyle hotel in Goa featuring sleek minimalist contemporary architecture, glass balconies overlooking the ocean, stylish sun loungers, vibrant turquoise pool water, and bright modern daylight illumination." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDhpgD82BHhubfb-ZuCVogMzY3u1MN0g2WOuy8DMBq--6IFxmDHjGIJb0USE7bfS1Hpz8Q9JYLgCsvb-1S1su8GKJptWbfOOSW_JpNJnknI_YDOAlTkEyBWKFlSLq7aZ_wGhWG2kWSzKEp5pCKkKm-_EHAxDFDc1sclaoocDSMZCQkNxHoPiB0W52KqYq9T5E76lhk4WLx95Bm7K8JYdJTBk9Fa9Y9IiK--LZtRf_A"/>
+<!-- Wishlist Heart Icon -->
+<button aria-label="Save to wishlist" class="absolute top-3 right-3 w-9 h-9 bg-inverse-surface/40 backdrop-blur-md rounded-full flex items-center justify-center text-white hover:bg-inverse-surface/60 transition-colors">
+<span class="material-symbols-outlined text-xl">favorite</span>
+</button>
+<!-- Rating Pill -->
+<div class="absolute bottom-3 left-3 bg-surface-container-lowest/90 backdrop-blur-md px-2.5 py-1 rounded-full flex items-center space-x-1 shadow-sm">
+<span class="material-symbols-filled text-amber-500 text-sm">star</span>
+<span class="font-tabular-nums text-on-surface text-xs font-bold">4.4/5 Very Good</span>
+</div>
+<!-- Deal Badge -->
+<div class="absolute top-3 left-3 bg-secondary-container text-on-secondary-container px-2.5 py-0.5 rounded-full text-xs font-bold shadow-sm">
+            Limited Deal
+          </div>
+</div>
+<!-- Card Content -->
+<div class="p-4 flex flex-col space-y-3">
+<div class="flex justify-between items-start">
+<div>
+<h2 class="font-headline-md text-on-surface">Ocean Breeze Wave Hotel</h2>
+<p class="text-body-sm text-on-surface-variant flex items-center mt-0.5">
+<span class="material-symbols-outlined text-sm mr-1 text-primary">location_on</span>
+                Anjuna · 500m from cliffs
+              </p>
+</div>
+</div>
+<!-- Compact Amenity Tags -->
+<div class="flex flex-wrap gap-1.5">
+<span class="bg-surface-container px-2.5 py-1 rounded-md text-body-sm text-on-surface-variant">Rooftop Bar</span>
+<span class="bg-surface-container px-2.5 py-1 rounded-md text-body-sm text-on-surface-variant">Sea View</span>
+<span class="bg-surface-container px-2.5 py-1 rounded-md text-body-sm text-on-surface-variant">Free Wi-Fi</span>
+</div>
+<!-- Pricing & Action Row -->
+<div class="flex items-end justify-between pt-2 border-t border-outline-variant/20">
+<div>
+<div class="flex items-center space-x-2">
+<span class="text-body-sm text-on-surface-variant line-through font-tabular-nums">₹6,500</span>
+</div>
+<div class="flex items-baseline space-x-1">
+<span class="font-headline-lg text-primary font-tabular-nums">₹5,150</span>
+<span class="text-body-sm text-on-surface-variant">/ night</span>
+</div>
+<span class="text-body-sm text-outline block text-[10px]">Includes taxes & fees</span>
+</div>
+<button class="bg-primary hover:bg-primary-container text-on-primary px-4 py-2.5 rounded-lg text-label-lg transition-colors shadow-sm active:scale-98">
+              View Rooms
+            </button>
+</div>
+</div>
+</article>
+</main>
+<!-- Floating "Map View" Pill Button at Bottom -->
+<div class="fixed bottom-20 left-0 right-0 flex justify-center z-40 pointer-events-none">
+<button class="pointer-events-auto bg-inverse-surface text-inverse-on-surface px-6 py-3 rounded-full shadow-lg flex items-center space-x-2 font-label-lg hover:bg-inverse-surface/90 transition-transform active:scale-95 border border-outline-variant/20">
+<span class="material-symbols-outlined text-primary-fixed">map</span>
+<span>Map View</span>
+</button>
+</div>
+<!-- Bottom Navigation Bar (Mandatory Shell) -->
+<nav aria-label="Bottom Navigation" class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-2 py-2 pb-safe bg-surface dark:bg-inverse-surface shadow-lg dark:shadow-none">
+<!-- Nav Item 1: Explore -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant px-4 py-2 hover:bg-surface-container dark:hover:bg-inverse-surface hover:text-on-surface dark:hover:text-inverse-on-surface transition-all duration-200 rounded-2xl" href="#">
+<span class="material-symbols-outlined">explore</span>
+<span class="text-label-md mt-1">Explore</span>
+</a>
+<!-- Nav Item 2: Search (Active for this Search Results view) -->
+<a class="flex flex-col items-center justify-center bg-secondary-container dark:bg-secondary text-on-secondary-container dark:text-on-secondary rounded-2xl px-4 py-2 hover:bg-surface-container dark:hover:bg-inverse-surface hover:text-on-surface dark:hover:text-inverse-on-surface transition-all duration-200" href="#">
+<span class="material-symbols-outlined font-variation-settings:'FILL'1">search</span>
+<span class="text-label-md mt-1 font-bold">Search</span>
+</a>
+<!-- Nav Item 3: Trips -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant px-4 py-2 hover:bg-surface-container dark:hover:bg-inverse-surface hover:text-on-surface dark:hover:text-inverse-on-surface transition-all duration-200 rounded-2xl" href="#">
+<span class="material-symbols-outlined">luggage</span>
+<span class="text-label-md mt-1">Trips</span>
+</a>
+<!-- Nav Item 4: Profile -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant px-4 py-2 hover:bg-surface-container dark:hover:bg-inverse-surface hover:text-on-surface dark:hover:text-inverse-on-surface transition-all duration-200 rounded-2xl" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="text-label-md mt-1">Profile</span>
+</a>
+</nav>
+</div>
+</body></html>
